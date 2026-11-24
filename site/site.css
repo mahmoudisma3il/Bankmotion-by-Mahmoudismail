@@ -153,3 +153,15 @@ footer small{color:var(--muted)}
 .codes-inline span{background:var(--card);border-radius:10px;padding:4px 12px;font-weight:700}
 
 .extk{display:grid;gap:14px;margin-bottom:10px}.extk p{margin:0;color:var(--muted)}
+
+/* guides (articles) */
+.guide .gsec{margin:40px 0 0}
+.guide .gsec h2{font-size:26px;margin:0 0 12px}
+.guide .gsec h3{font-size:19px;margin:22px 0 10px}
+.guide .gsec p{line-height:1.9;margin:0 0 14px}
+.guide .gsec .steps{margin:0 0 14px}
+.glist{margin:0 0 14px;padding-inline-start:22px;line-height:1.9}
+.glist li{margin:4px 0}
+.guide .prompt{margin:10px 0 14px;line-height:1.9;font-size:17px}
+.gsrc{color:var(--muted);font-size:14px;margin-top:40px}
+.steps li a{color:inherit}
