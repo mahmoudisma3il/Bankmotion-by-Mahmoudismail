@@ -38,7 +38,10 @@ const SITE = {
   linkedin: "https://www.linkedin.com/in/mahmoud-ismaiil",
   behance: "https://behance.net/mahmoud_ismaiil",
   portfolio: "https://mahmoud-ismaiil.vercel.app",
+  youtube: "https://www.youtube.com/@mahmoudismail.creative",
+  ytChannelId: "UCr3bRhAF_73LTxAiLluLcfw",
 };
+const YT_LIST = "UU" + SITE.ytChannelId.slice(2); // the channel's uploads (public videos, newest first)
 
 const head = (title, desc, base) => `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -74,6 +77,7 @@ const footer = () => `
 <footer>
   <div class="links">
     <a href="${SITE.portfolio}" target="_blank" rel="noopener">Portfolio<small>mahmoud-ismaiil.vercel.app</small></a>
+    <a href="${SITE.youtube}" target="_blank" rel="noopener">YouTube<small>@mahmoudismail.creative</small></a>
     <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram<small>@mahmoudismail.creative</small></a>
     <a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook<small>@mahmoudismail.creative</small></a>
     <a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn<small>in/mahmoud-ismaiil</small></a>
@@ -169,6 +173,26 @@ ${(catalog.highlights || []).length ? `<section class="news" aria-label="الج�
     <span class="go">شوف الأدوات ←</span>
   </a>
 </div>
+
+<div class="sec" id="youtube"><h2>قناة اليوتيوب</h2><span class="en">YouTube</span></div>
+<section class="yt">
+  <div class="yt-player" data-list="${YT_LIST}">
+    <button type="button" class="yt-cover" aria-label="شغّل فيديوهات القناة">
+      <span class="yt-play" aria-hidden="true"><svg width="30" height="34" viewBox="0 0 44 50"><path d="M4 2 L42 25 L4 48 Z" fill="currentColor"/></svg></span>
+      <span class="yt-cap"><b>الفيديوهات الكبيرة</b><span>شرح كامل خطوة بخطوة، أحدث فيديو الأول</span></span>
+    </button>
+  </div>
+  <div class="yt-card">
+    <img class="me" src="site/img/me.webp" alt="" width="88" height="88">
+    <div><b>Mahmoud Ismail Creative</b><span class="mono">@mahmoudismail.creative</span></div>
+    <p>الشرح الطويل بنزّله على اليوتيوب: الفيديو كامل من الصفر لحد ما يطلع، وبعده الريلز على إنستجرام.</p>
+    <a class="btn yt-sub" href="${SITE.youtube}?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
+    <a class="btn ghost" href="${SITE.youtube}/videos" target="_blank" rel="noopener">افتح القناة ↗</a>
+  </div>
+</section>
+<script>(function(){var p=document.querySelector(".yt-player");if(!p)return;p.querySelector(".yt-cover").addEventListener("click",function(){
+var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/videoseries?list="+p.dataset.list+"&autoplay=1&rel=0";
+f.title="فيديوهات قناة Mahmoud Ismail Creative";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";p.innerHTML="";p.appendChild(f);});})();</script>
 ${footer()}`;
 
 writeFileSync(ROOT + "index.html", home);
