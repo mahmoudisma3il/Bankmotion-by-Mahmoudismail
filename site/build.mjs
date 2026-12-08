@@ -308,13 +308,12 @@ for (const v of videos) {
 ${header("../../", "videos")}
 <article class="vpage${v.youtube ? " wide" : ""}">
   <div class="player">
-    ${v.youtube ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?rel=0" title="${esc(v.title)}" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` : `<video src="${esc(v.video)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="metadata"></video>`}
+    ${v.youtube ? `<img src="${esc(v.poster)}" alt="${esc(v.title)}">` : `<video src="${esc(v.video)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="metadata"></video>`}
   </div>
   <div>
     <span class="en">${esc(v.date || "")}</span>
     <h1>${esc(v.title)}</h1>
     ${v.summary ? `<p class="lead">${esc(v.summary)}</p>` : ""}
-    ${v.youtube ? `<p><a class="btn" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" target="_blank" rel="noopener">شاهد الفيديو على يوتيوب ↗</a></p>` : ""}
 
     ${(v.article || []).length ? `<h2>إزاي اتعمل</h2>
     <div class="howto">${v.article.map((s) => `<section>
@@ -323,7 +322,7 @@ ${header("../../", "videos")}
       ${s.img ? `<figure><img src="${esc(s.img)}" alt="${esc(s.cap || "")}" loading="lazy">${s.cap ? `<figcaption>${esc(s.cap)}</figcaption>` : ""}</figure>` : ""}
     </section>`).join("")}</div>` : ""}
 
-    ${v.youtube ? `<p class="lead">الفيديو كامل على يوتيوب: <a href="https://www.youtube.com/watch?v=${esc(v.youtube)}" target="_blank" rel="noopener">youtube.com/watch?v=${esc(v.youtube)}</a></p>` : ""}
+    ${v.youtube ? `<div class="yt-cta"><h2>عايز تتفرج على الفيديو كامل؟</h2><p>الفيديو كامل، بالصوت والشرح خطوة بخطوة، على قناة اليوتيوب.</p><p><a class="btn yt-sub" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" target="_blank" rel="noopener">شاهد الفيديو على يوتيوب ↗</a> <a class="btn ghost" href="${SITE.youtube}?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a></p></div>` : ""}
 
     ${(v.steps || []).length ? `<h2>الطريقة</h2>
     <ol class="steps">${v.steps.map((s) => `<li><div><b>${esc(s.title)}</b>${esc(s.text || "")}</div></li>`).join("")}</ol>` : ""}
