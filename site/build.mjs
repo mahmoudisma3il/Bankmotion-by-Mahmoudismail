@@ -306,9 +306,9 @@ for (const v of videos) {
   if (!existsSync(ROOT + dir)) { console.warn(`! missing folder ${dir}`); continue; }
   const page = `${head(`${v.title} · ${SITE.name}`, v.summary || SITE.desc, "../../")}
 ${header("../../", "videos")}
-<article class="vpage">
+<article class="vpage${v.youtube ? " wide" : ""}">
   <div class="player">
-    <video src="${esc(v.video)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="metadata"></video>
+    ${v.youtube ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?rel=0" title="${esc(v.title)}" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` : `<video src="${esc(v.video)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="metadata"></video>`}
   </div>
   <div>
     <span class="en">${esc(v.date || "")}</span>
