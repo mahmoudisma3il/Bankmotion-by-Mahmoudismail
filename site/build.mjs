@@ -90,7 +90,7 @@ const footer = () => `
 </html>
 `;
 
-const tagList = (v) => (v.tools || []).slice(0, 4).map((t) => `<span class="tag">${esc(t.name)}</span>`).join("");
+const tagList = (v) => [...new Set((v.tools || []).map((t) => t.name))].slice(0, 4).map((n) => `<span class="tag">${esc(n)}</span>`).join("");
 
 const videoCard = (v, i, pre = "videos/") => `
   <a class="vcard" href="${pre}${esc(v.slug)}/">
