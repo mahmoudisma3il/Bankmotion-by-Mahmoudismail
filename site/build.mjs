@@ -28,6 +28,7 @@ const newMotions = motions.filter((m) => m.addedIn === BANK_VERSION).length;
 const newSkills = (catalog.skills || []).filter((x) => x.addedIn === BANK_VERSION).length;
 
 import { createHash } from "node:crypto";
+import { buildPortfolio } from "./portfolio.mjs";
 const CSS_V = createHash("md5").update(readFileSync(ROOT + "site/site.css")).digest("hex").slice(0, 8);
 const SITE = {
   name: "Mahmoud Ismail",
@@ -37,7 +38,6 @@ const SITE = {
   facebook: "https://www.facebook.com/mahmoudismail.creative/",
   linkedin: "https://www.linkedin.com/in/mahmoud-ismaiil",
   behance: "https://behance.net/mahmoud_ismaiil",
-  portfolio: "https://mahmoud-ismaiil.vercel.app",
   youtube: "https://www.youtube.com/@mahmoudismail.creative",
   ytChannelId: "UCr3bRhAF_73LTxAiLluLcfw",
 };
@@ -65,18 +65,17 @@ const header = (base, current) => `
   <a class="logo" href="${base}" aria-label="الرئيسية"><img src="${base}site/img/logo-BK.svg" alt="Mahmoud Ismail" width="80" height="44"></a>
   <nav class="nav">
     <a href="${base}"${current === "home" ? ' aria-current="page"' : ""}>الصفحة الأساسية</a>
+    <a href="${base}portfolio/"${current === "portfolio" ? ' aria-current="page"' : ""}>البورتفوليو</a>
     <a href="${base}${LATEST}/">بنك الحركات</a>
     <a href="${base}videos/"${current === "videos" ? ' aria-current="page"' : ""}>الفيديوهات</a>
     <a href="${base}skills/"${current === "skills" ? ' aria-current="page"' : ""}>السكيلز</a>
     <a href="${base}tools/"${current === "tools" ? ' aria-current="page"' : ""}>الأدوات</a>
-    <a class="work" href="${SITE.portfolio}" target="_blank" rel="noopener">شغلي ↗</a>
   </nav>
 </header>`;
 
 const footer = () => `
 <footer>
   <div class="links">
-    <a href="${SITE.portfolio}" target="_blank" rel="noopener">Portfolio<small>mahmoud-ismaiil.vercel.app</small></a>
     <a href="${SITE.youtube}" target="_blank" rel="noopener">YouTube<small>@mahmoudismail.creative</small></a>
     <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram<small>@mahmoudismail.creative</small></a>
     <a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook<small>@mahmoudismail.creative</small></a>
@@ -215,6 +214,7 @@ ${header("../", "tools")}
 <div class="tools">${tools.map((t) => `<a class="tool" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="en">${esc(t.type)}${t.addedIn === latestTool && latestTool ? " · new" : ""}</span><b>${esc(t.name)}</b><span>${esc(t.use)}</span></a>`).join("")}</div>
 ${footer()}`;
 writeFileSync(ROOT + "tools/index.html", toolsPage);
+buildPortfolio({ ROOT, head, header, footer, SITE, esc });
 
 
 // ---- skills ----
