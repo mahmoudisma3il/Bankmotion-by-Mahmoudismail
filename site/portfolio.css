@@ -1,9 +1,11 @@
 /* Portfolio page — same layout as the old portfolio site, rebuilt here */
 body.pf{overflow-x:clip;background:#F3EFEC}
-body.pf .top{background:rgba(243,239,236,.78)}
+body.pf .wrap{max-width:none;padding:0}
+body.pf .top{background:rgba(243,239,236,.78);padding-inline:max(16px,calc((100% - 1088px)/2))}
+body.pf footer{padding-inline:max(16px,calc((100% - 1088px)/2))}
 .folio{
   --pbg:#F3EFEC;--surface:#fff;--alt:#EDE7E3;--text:#131313;--muted:#6E6B76;--border:#E1DAD6;--acc:#5B4FDB;--acc-rgb:91,79,219;
-  width:100vw;margin-inline:calc(50% - 50vw);background:var(--pbg);color:var(--text);
+  width:100%;background:var(--pbg);color:var(--text);
   font-family:"Inter","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.7;direction:ltr;text-align:left;
 }
 .folio *,.folio *::before,.folio *::after{box-sizing:border-box}
@@ -12,7 +14,7 @@ body.pf .top{background:rgba(243,239,236,.78)}
 .folio .container{max-width:1464px;margin:0 auto;padding:0 24px}
 
 /* ── HERO ── */
-.f-hero{position:relative;overflow:hidden;padding:20px 24px 0;background:
+.f-hero{position:relative;overflow:visible;padding:20px 24px 0;background:
   radial-gradient(ellipse 34% 46% at 50% 78%,rgba(var(--acc-rgb),.20),transparent 70%),
   radial-gradient(ellipse 60% 70% at 50% 30%,rgba(255,255,255,.5),transparent 70%),var(--pbg)}
 .f-hero-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(300px,40%) 1fr;align-items:end;min-height:640px;position:relative}
@@ -32,7 +34,7 @@ body.pf .top{background:rgba(243,239,236,.78)}
 .f-title h1 em{font-style:normal;color:var(--acc);display:block}
 .f-title p{font-size:.92rem;color:#4b4852;margin-top:16px;max-width:330px}
 .f-dots{position:absolute;right:0;top:56px;width:130px;height:100px;background-image:radial-gradient(rgba(var(--acc-rgb),.35) 1.5px,transparent 1.6px);background-size:18px 18px;opacity:.7}
-.f-stats{position:relative;z-index:3;max-width:780px;margin:-6px auto 0;transform:translateY(50%);background:linear-gradient(180deg,#1b1830,#100e1f);border-radius:22px;padding:22px 34px;display:grid;grid-template-columns:repeat(3,1fr);color:#fff;box-shadow:0 24px 50px rgba(20,16,50,.28)}
+.f-stats{position:relative;z-index:3;max-width:780px;margin:-110px auto 0;transform:translateY(50%);background:linear-gradient(180deg,#1b1830,#100e1f);border-radius:22px;padding:22px 34px;display:grid;grid-template-columns:repeat(3,1fr);color:#fff;box-shadow:0 24px 50px rgba(20,16,50,.28)}
 .f-stat{display:flex;align-items:center;gap:14px;padding:0 18px;position:relative}
 .f-stat+.f-stat::before{content:"";position:absolute;left:0;top:8%;bottom:8%;width:1px;background:linear-gradient(transparent,rgba(255,255,255,.22),transparent)}
 .f-ic{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(var(--acc-rgb),.55);background:radial-gradient(circle,rgba(var(--acc-rgb),.35),rgba(var(--acc-rgb),.08));display:grid;place-items:center}
@@ -40,7 +42,7 @@ body.pf .top{background:rgba(243,239,236,.78)}
 .f-stat b{display:block;font-size:1.65rem;line-height:1.1;color:#8d80ff;font-weight:700}
 .f-stat span{display:block;font-size:.82rem;font-weight:600;line-height:1.35}
 .f-stat small{display:block;font-size:.72rem;color:#aaa6bd;line-height:1.35}
-.f-after{height:60px;background:var(--pbg)}
+.f-after{height:110px;background:var(--pbg)}
 
 /* ── INTRO ── */
 .f-intro{max-width:960px;margin:0 auto;padding:60px 24px 68px}
