@@ -42,7 +42,7 @@ export function buildPortfolio({ ROOT, head, header, footer, SITE, esc }) {
       </div>
       <div class="f-photo">
         <div class="f-frame" aria-hidden="true"></div>
-        <img src="assets/hero-me.webp" alt="Mahmoud Ismail" width="512" height="808" fetchpriority="high">
+        <img src="assets/me-cut.webp" alt="Mahmoud Ismail" width="512" height="808" fetchpriority="high">
       </div>
       <div class="f-title">
         <div class="f-eyebrow">${esc(P.eyebrow)}</div>
