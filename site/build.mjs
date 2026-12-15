@@ -134,6 +134,13 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&v.p
 </section>
 
 
+<section class="news" aria-label="البورتفوليو">
+  <div class="news-h"><b>موقعي الشخصي بقى هنا</b><span class="en" style="text-transform:none">Portfolio · CV</span></div>
+  <div class="news-stats"><span><b>10+</b> سنين خبرة</span><span><b>60+</b> براند</span><span><b>51</b> صفحة شغل</span><span><b>110+</b> ريل</span></div>
+  <ul><li>السي في والبورتفوليو وشغلي كله في صفحة واحدة: ريلز، وبراندات اشتغلت معاها، وخبرتي.</li></ul>
+  <a class="btn ghost" href="portfolio/">شوف البورتفوليو ←</a>
+</section>
+
 ${(catalog.highlights || []).length ? `<section class="news" aria-label="الجديد">
   <div class="news-h"><b>الجديد</b><span class="en" style="text-transform:none">BanKmotion ${esc(BANK_VERSION)} · ${esc(catalog.updated || "")}</span></div>
   <div class="news-stats">${newMotions ? `<span><b>+${newMotions}</b> حركة جديدة</span>` : ""}${newSkills ? `<span><b>+${newSkills}</b> سكيل</span>` : ""}${tools.length ? `<span><b>${tools.length}</b> أداة</span>` : ""}</div>
