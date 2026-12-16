@@ -17,7 +17,7 @@ body.pf footer{padding-inline:max(16px,calc((100% - 1088px)/2))}
 .f-hero{position:relative;overflow:visible;padding:20px 24px 0;background:
   radial-gradient(ellipse 34% 46% at 50% 78%,rgba(var(--acc-rgb),.20),transparent 70%),
   radial-gradient(ellipse 60% 70% at 50% 30%,rgba(255,255,255,.5),transparent 70%),var(--pbg)}
-.f-hero-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(300px,48%) 1fr;align-items:end;min-height:700px;position:relative}
+.f-hero-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(300px,44%) 1fr;align-items:end;min-height:670px;position:relative}
 .f-quote{align-self:center;padding:0 0 60px;max-width:340px}
 .f-qm{font-family:Georgia,serif;font-size:84px;line-height:.7;color:var(--acc);font-weight:700;margin-bottom:18px;height:44px}
 .f-quote h2{font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.22;font-weight:700;letter-spacing:-.02em}
