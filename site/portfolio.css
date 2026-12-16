@@ -17,7 +17,7 @@ body.pf footer{padding-inline:max(16px,calc((100% - 1088px)/2))}
 .f-hero{position:relative;overflow:visible;padding:20px 24px 0;background:
   radial-gradient(ellipse 34% 46% at 50% 78%,rgba(var(--acc-rgb),.20),transparent 70%),
   radial-gradient(ellipse 60% 70% at 50% 30%,rgba(255,255,255,.5),transparent 70%),var(--pbg)}
-.f-hero-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(300px,40%) 1fr;align-items:end;min-height:640px;position:relative}
+.f-hero-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(300px,48%) 1fr;align-items:end;min-height:700px;position:relative}
 .f-quote{align-self:center;padding:0 0 60px;max-width:340px}
 .f-qm{font-family:Georgia,serif;font-size:84px;line-height:.7;color:var(--acc);font-weight:700;margin-bottom:18px;height:44px}
 .f-quote h2{font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.22;font-weight:700;letter-spacing:-.02em}
@@ -25,7 +25,7 @@ body.pf footer{padding-inline:max(16px,calc((100% - 1088px)/2))}
 .f-rule{width:48px;height:2px;background:var(--acc);margin:22px 0}
 .f-quote p{font-size:.92rem;color:#4b4852;max-width:290px;line-height:1.7}
 .f-sign{font-family:"Mrs Saint Delafield","Brush Script MT",cursive;font-size:3.1rem;color:var(--acc);line-height:1;margin-top:14px;transform:rotate(-4deg);transform-origin:left}
-.f-photo{position:relative;align-self:end;height:100%;padding-inline:9%;display:flex;align-items:flex-end;justify-content:center}
+.f-photo{position:relative;align-self:end;height:100%;padding-inline:0;display:flex;align-items:flex-end;justify-content:center}
 .f-photo img{position:relative;z-index:1;width:100%;max-width:none;height:auto;margin-bottom:-2px}
 .f-title{align-self:center;padding:0 0 60px 8px}
 .f-eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--acc);margin-bottom:10px}
@@ -129,7 +129,7 @@ body.pf footer{padding-inline:max(16px,calc((100% - 1088px)/2))}
   .f-hero-grid{grid-template-columns:1fr;min-height:0;gap:0}
   .f-title{order:1;padding:26px 0 8px;text-align:left}
   .f-photo{order:2;height:auto;margin-top:10px}
-  .f-photo img{width:100%;max-width:520px}
+  .f-photo img{width:100%;max-width:560px}
   .f-quote{order:3;padding:24px 0 40px;max-width:none}
   .f-dots{display:none}
   .f-stats{grid-template-columns:1fr;gap:18px;padding:22px;transform:translateY(40px);margin-top:-30px}
